@@ -1,0 +1,32 @@
+{
+  "name": "@mohammad-sheikh-shahinur-rahman/typegenius-spell-grammar-checker",
+  "version": "1.1.4",
+  "description": "Bengali spelling and grammar checking Chrome extension source distribution.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohammad-sheikh-shahinur-rahman/TypeGenius-Spell-Grammar-Checker.git"
+  },
+  "homepage": "https://github.com/mohammad-sheikh-shahinur-rahman/TypeGenius-Spell-Grammar-Checker#readme",
+  "keywords": [
+    "chrome-extension",
+    "bengali",
+    "bangla",
+    "spell-check",
+    "grammar",
+    "typegenius"
+  ],
+  "files": [
+    "_locales/",
+    "css/",
+    "fonts/",
+    "html/",
+    "imgs/",
+    "js/",
+    "manifest.json",
+    "popup.html",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

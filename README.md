@@ -71,6 +71,16 @@ Preferences such as the personal dictionary and feature toggles are stored with 
 
 The production checking endpoint and extension version are set in [`js/config.js`](js/config.js). The background service validates requests and responses, limits concurrent requests, and applies a timeout. The extension's defaults and request behavior are implemented in [`js/background.js`](js/background.js).
 
+## npm distribution
+
+The source is also published to GitHub Packages as an npm package:
+
+```sh
+npm install --registry=https://npm.pkg.github.com @mohammad-sheikh-shahinur-rahman/typegenius-spell-grammar-checker@1.1.4
+```
+
+This package contains the Chrome extension files; it is a distribution package, not a Node.js library. To load it in Chrome, select the installed package directory (the directory containing `manifest.json`) through **Load unpacked**.
+
 ## Troubleshooting
 
 - **No suggestion appears:** Confirm TypeGenius is enabled for the website and that the field is supported. Suggestions also depend on the checking service returning a match.

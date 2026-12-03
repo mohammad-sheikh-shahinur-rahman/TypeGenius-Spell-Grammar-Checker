@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    /* Style for checkboxes */
+    @font-face {
+        font-family: "SolaimanLipi";
+        src: url("fonts/SolaimanLipiThin.woff")format("woff");
+        font-weight: normal;
+        font-style: normal;
+        font-display: "fallback";
+    }
+    .checkbox-container {
+        display: flex;
+        flex-direction: column;
+        width: 300px; /* Adjust the width as needed */
+        font-size: 18px;
+    }
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Space evenly between items */
+        margin: 10px 0px;
+    }
+    .checkbox-title{
+        margin-left: 4px;
+    }
+    /* Style for checkbox images */
+    .checkbox-img {
+        margin-right: 5px;
+    }
+    /* Style for checkbox input and label */
+    .checkbox-input-label {
+        display: flex;
+        align-items: center;
+        pointer-events: none;
+    }
+    /* Style for checkbox input */
+    .checkbox-input {
+        margin-left: auto;
+        width: 18px;
+        height: 18px;
+    }
+    /* Style for plus and minus icons */
+    .icon {
+        cursor: pointer;
+        margin: 0 5px;
+    }
+   /* Style for page icon */
+   #page-icon {
+        display: inline-block; /* Change to inline-block */
+        cursor: pointer;
+    }
+    /* Style for page link */
+    #page-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 1px solid #dfdfdf;
+        padding-bottom: 10px;
+    }
+     #brand-name {
+         margin-left: 10px;
+         font-family: Arial, sans-serif;
+         font-size: 24px;
+         font-weight: 600;
+     }
+    body {
+        margin-top: 18px;
+        margin-left: 15px;
+        margin-right: 15px;
+        font-family: "SolaimanLipi", sans-serif;
+    }
+    .settings-heading {
+        font-size: 20px;
+        text-align: center;
+        font-weight: 600;
+    }
+    /* Style for switch container */
+    .switch-container {
+        display: flex;
+        flex-direction: column;
+        font-size: 18px;
+    }
+    .switch-holder{
+        display:flex;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: right;
+    }
+    .switch-item {
+        display: flex;
+        flex-direction: row;
+        margin: 10px 0px;
+    }
+    .switch-title {
+        width: 70%;
+    }
+    /* Style for switch */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 45px;
+        height: 24px;
+    }
+    /* Style for switch slider */
+    .switch-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #eeefef;
+        transition: .4s;
+        border-radius: 7px;
+    }
+    /* Style for switch slider when active */
+    .switch-slider::before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: #bac1c4;
+        border-radius: 30%;
+        transition: .4s;
+    }
+
+    /* Style for switch input (hidden) */
+    .switch-input {
+        display: none;
+    }
+    /* Style for switch input when checked */
+    .switch-input:checked + .switch-slider {
+        background-color: #e2f7fe;
+    }
+    /* Style for switch input when checked */
+    .switch-input:checked + .switch-slider::before {
+        transform: translateX(21px);
+        background-color: #44c1ea;
+    }
+ /* Style for slider */
+    .slider-container {
+        margin-top: 10px;
+    }
+    .slider {
+        /* -webkit-appearance: none; */
+        width: 100%;
+        height: 15px;
+        border-radius: 5px;
+        background: #b2e8a2;
+        outline: none;
+        opacity: 0.7;
+        -webkit-transition: .2s;
+        transition: opacity .2s;
+        margin-bottom: 29px;
+        margin-top: 9px;
+        appearance: none;
+        cursor: pointer;
+    }
+    .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 25px;
+        height: 25px;
+        border-radius: 25%;
+        background: #50a039;
+        cursor: grab;
+    }
+    .slider::-webkit-slider-thumb:active {
+        cursor: grabbing;
+        background: #1d580c;
+        /* background: #438733; */
+    }
+    .slider::-moz-range-thumb {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: #50a039;
+        cursor: grab;
+    }
+    .slider-value {
+        display: block;
+        text-align: center;
+        font-size: 25px;
+    }
+</style>
+</head>
+<body>
+<a id="page-link">
+    <div id="page-icon-container">
+        <img id="page-icon" src="imgs/icons/app_icon_48x48.png" alt="">
+    </div>
+    <span id="brand-name">TypeGenius</span>
+</a>
+<div class="settings-heading" style="margin-top: 12px;">প্রিফারেন্স</div>
+
+<div class="switch-container">
+    <div class="switch-item" >
+        <span class="switch-title">এক্সটেনশন ব্যবহার করুন</span>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="global-extension"
+              >
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div class="switch-item" >
+        <span class="switch-title"></span>
+        <div class="switch-holder">
+            <label class="switch">
+                <input
+                type="checkbox"
+                class="switch-input"
+                id="local-extension"
+                >
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+</div>
+<div class="settings-heading" style="margin-top: 6px;">সেটিংস</div>
+
+<div class="checkbox-container">
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="data-storage-consent">
+            <span class="checkbox-title">পরীক্ষার লেখা সংরক্ষণে সম্মতি</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="data-storage-consent">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <p style="font-size: 13px; line-height: 1.4;">বানান পরীক্ষা করতে লেখা সার্ভারে পাঠানো হয়। এই সেটিং শুধু লেখা সংরক্ষণের অনুমতি নিয়ন্ত্রণ করে।</p>
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="checkbox4">
+            <img class="checkbox-img" style="width: 22px;" src="imgs/icons/grammar-checker.svg" alt="Multiple Suggestion">
+            <span class="checkbox-title">ব্যাকরণ সংশোধক</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="grammar-checker">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="checkbox1">
+            <img class="checkbox-img" src="imgs/icons/error-percentage.svg" alt="Error Statistics"
+            style="width: 18px; height: 18px;margin-left: 2px;">
+            <span class="checkbox-title" style="margin-left: 6px;">ভুলের পরিসংখ্যান</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="error-percentage">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="checkbox2">
+            <img class="checkbox-img" src="imgs/icons/add-to-dictionary.svg" alt="Add To Dictionary">
+            <span class="checkbox-title">অভিধানে যুক্ত করুন</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input
+              type="checkbox"
+              class="switch-input"
+              id="add-to-dictionary">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="checkbox3">
+            <img class="checkbox-img" src="imgs/icons/ignore-all.svg" alt="Ignore All">
+            <span class="checkbox-title">সব উপেক্ষা করুন</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="ignore-all">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div class="checkbox-item">
+        <label class="checkbox-input-label" for="checkbox5">
+            <img class="checkbox-img" src="imgs/icons/moresuggestion.svg" alt="Multiple Suggestion">
+            <span class="checkbox-title">একাধিক সাজেশন</span>
+        </label>
+        <div class="switch-holder">
+            <label class="switch">
+              <input type="checkbox"
+              class="switch-input"
+              id="more-suggestion">
+              <span class="switch-slider"></span>
+            </label>
+        </div>
+    </div>
+</div>
+
+
+<div class="slider-container">
+    <span class="slider-value" id="sliderValue">৩</span>
+    <input type="range" min="2" max="10" value="3" class="slider" id="mySlider">
+</div>
+<script src="js/popup.js" type="module"></script>

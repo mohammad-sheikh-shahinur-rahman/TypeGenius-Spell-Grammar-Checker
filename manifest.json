@@ -1,0 +1,44 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "imgs/icons/app_icon_16x16.png",
+         "24": "imgs/icons/app_icon_24x24.png",
+         "32": "imgs/icons/app_icon_32x32.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "বাংলা বানান ও ব্যাকরণ সংশোধক"
+   },
+   "background": {
+      "service_worker": "js/background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "exclude_matches": [ "https://spell.bangla.gov.bd/*", "https://web.sothik.live.revesoft.com/*", "https://web.sothik.dev.revesoft.com/*", "https://docs.google.com/*" ],
+      "js": [ "js/content.js" ],
+      "matches": [ "\u003Call_urls>" ]
+   } ],
+   "default_locale": "bn",
+   "description": "__MSG_extDescription__",
+   "host_permissions": [ "http://*/*", "https://*/*" ],
+   "icons": {
+      "128": "imgs/icons/app_icon_128x128.png",
+      "16": "imgs/icons/app_icon_16x16.png",
+      "32": "imgs/icons/app_icon_32x32.png",
+      "48": "imgs/icons/app_icon_48x48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoZX5SIL0WColsVoO20ZTeiGwW/hD6pfXl4PaZrnCa8g8peRsiOJGcJ/QQgkgUEqeY1B6fXmHeVMr1uIxHHq9m6S1VTEk04JLP3ND72BuD74nqNvMMRhbqozc8PNvkJG7NUo9O2vSiDq4nc6XYw7klZCeTyl3fxzZkmxYlL62VVi1p3Hpdg04wbXz1DxCuN1befRKR0N/2rxjA5hp9cUE8Bn1+aaACmhBZhDHNlfP3dtpQ1RrBvAx7eMQsth9BTXmwqXFfNZctk4IR2aCPfWNi8o2p2WORxdW+2s1SjvJkamL1gH789aBQdeaduEDprskuJdVs6keUrbj+36K8vF7HQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "options_page": "html/options.html",
+   "permissions": [ "tabs", "storage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.1.4",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "imgs/icons/*", "fonts/*" ]
+   }, {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "js/solutions/*", "js/common/*", "js/config.js" ],
+      "type": "module"
+   } ]
+}
